@@ -88,7 +88,7 @@ jobs:
       - uses: gardener/cc-utils/.github/actions/trusted-checkout@4ec1c0aae7973e1679db35760942b9271a64c208 # 1.2887.0
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - name: run-test
         shell: bash
         run: |
