@@ -79,6 +79,7 @@ jobs:
     with:
       linter: gosec
       run: .ci/check
+      go-version: '1.27.5'
 
   test:
     runs-on: ubuntu-latest
