@@ -13,7 +13,7 @@ on:
 
 jobs:
   prepare:
-    uses: gardener/cc-utils/.github/workflows/prepare.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
+    uses: gardener/cc-utils/.github/workflows/prepare.yaml@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
     with:
       mode: ${{ inputs.mode }}
     permissions:
@@ -28,7 +28,7 @@ jobs:
       packages: write
       id-token: write
     secrets: inherit
-    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
+    uses: gardener/cc-utils/.github/workflows/oci-ocm.yaml@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
     strategy:
       matrix:
         args:
@@ -53,7 +53,7 @@ jobs:
       contents: read
       packages: write
       id-token: write
-    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
+    uses: gardener/cc-utils/.github/workflows/helmchart-ocm.yaml@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
     strategy:
       matrix:
         args:
@@ -73,22 +73,23 @@ jobs:
       ocm-mappings: ${{ toJSON(matrix.args.ocm-mappings) }}
 
   sast-lint:
-    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
+    uses: gardener/cc-utils/.github/workflows/sastlint-ocm.yaml@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
     permissions:
       contents: read
     with:
       linter: gosec
       run: .ci/check
+      go-version: '1.27.5'
 
   test:
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: gardener/cc-utils/.github/actions/trusted-checkout@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
+      - uses: gardener/cc-utils/.github/actions/trusted-checkout@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
       - name: run-test
         shell: bash
         run: |
@@ -98,7 +99,7 @@ jobs:
 
           tar czf /tmp/blobs.d/test-log.tar.gz -C /tmp/blobs.d test-log.txt
       - name: add-reports-to-component-descriptor
-        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@0a7191e4f312b52d67d998ef94a445887aeac0da # 1.2886.0
+        uses: gardener/cc-utils/.github/actions/export-ocm-fragments@0839418bcbba5352b752e6486c87a5f0c707cefd # 1.2888.0
         with:
           blobs-directory: /tmp/blobs.d
           ocm-resources: |
