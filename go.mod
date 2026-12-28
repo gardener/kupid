@@ -1,6 +1,6 @@
 module github.com/gardener/kupid
 
-go 1.27.4
+go 1.27.5
 
 // toolchain go1.24.3
 
